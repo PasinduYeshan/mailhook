@@ -161,7 +161,8 @@ Full reference: see [`docs/cli.md`](docs/cli.md).
 
 Tag a commit and push the tag; the
 [release workflow](.github/workflows/release.yml) runs GoReleaser, which
-cross-compiles Linux (static musl) and macOS archives with cargo-zigbuild,
+cross-compiles Linux (static musl) and macOS archives with cargo-zigbuild on
+a Linux runner,
 publishes a GitHub release with checksums and `install.sh`, and updates the Homebrew cask in
 [PasinduYeshan/homebrew-tap](https://github.com/PasinduYeshan/homebrew-tap).
 That last step needs a `HOMEBREW_TAP_TOKEN` repository secret: a

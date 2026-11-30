@@ -10,8 +10,9 @@ permissions:
 
 jobs:
   release:
-    # macOS links the Apple targets natively; zig cross-links the Linux ones.
-    runs-on: macos-latest
+    # cargo-zigbuild cross-compiles and links all four targets here,
+    # including the (ad-hoc signed) macOS binaries.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
