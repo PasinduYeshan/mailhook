@@ -1,5 +1,9 @@
-# Build artifact
-/mailhook
+# Build output
+/target/
+/dist/
+/bench/loadgen/loadgen
+/bench/.legacy/
+/bench/mailhook-go
 
 # Editor cruft
 .DS_Store
@@ -9,10 +13,3 @@
 # Local state
 *.log
 *.pid
-
-# Release build output
-/dist/
-
-# Rust build output
-/rust/target/
-/bench/loadgen/loadgen

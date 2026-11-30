@@ -4,8 +4,8 @@
 [![Release](https://img.shields.io/github/v/release/PasinduYeshan/mailhook?sort=semver)](https://github.com/PasinduYeshan/mailhook/releases/latest)
 [![License](https://img.shields.io/github/license/PasinduYeshan/mailhook)](LICENSE)
 
-Local SMTP catcher + HTTP webhook inspector. One Go binary, zero external
-deps. Built for testing WSO2 IS pack flows that send mail (OTP, password
+Local SMTP catcher + HTTP webhook inspector. One small static binary (Rust),
+no runtime dependencies. Built for testing WSO2 IS pack flows that send mail (OTP, password
 reset) or POST to a notification endpoint (SMS, custom HTTP), but useful
 for any app that emits SMTP or webhooks.
 
@@ -18,7 +18,13 @@ for any app that emits SMTP or webhooks.
 - Web UI on `127.0.0.1:7791`: rendered mail with working links and inline
   images, hooks grouped by path with their mock response, search, live
   updates. Plus a JSON API and a live NDJSON tail.
-- ~6 MB binary, ~12 MB RSS, ~0% idle CPU.
+- ~2.5 MB binary, ~3.5 MB RSS idle, ~0% idle CPU.
+
+Up to v0.1.1 mailhook was written in Go. v0.2.0 is a drop-in Rust rewrite
+(same commands, ports, API and UI) that uses about 4× less memory and serves
+webhooks about 3× faster; see [`docs/rust-rewrite.md`](docs/rust-rewrite.md).
+The Go version lives on the [`legacy-go`](https://github.com/PasinduYeshan/mailhook/tree/legacy-go)
+branch.
 
 ![mailhook mail view: links with query params, rendered preview](docs/assets/mailhook.png)
 
@@ -71,16 +77,15 @@ mailhook version
 Windows is not supported yet (the background daemon uses Unix process
 APIs); WSL works.
 
-### With Go
+### With Cargo
 
-Requires **Go 1.22+**.
+Requires a recent stable Rust toolchain.
 
 ```bash
-go install github.com/PasinduYeshan/mailhook/cmd/mailhook@latest
+cargo install --git https://github.com/PasinduYeshan/mailhook --locked
 ```
 
-Lands in `$(go env GOPATH)/bin` (usually `~/go/bin`); add that to `PATH` if
-needed.
+Lands in `~/.cargo/bin`; add that to `PATH` if needed.
 
 ### From source
 
@@ -96,7 +101,7 @@ make install              # installs to $HOME/.local/bin
 mailhook stop                                  # stop daemon if running
 brew uninstall mailhook                        # if installed with Homebrew
 rm ~/.local/bin/mailhook                       # install script or `make install`
-rm "$(go env GOPATH)/bin/mailhook"             # if installed via `go install`
+cargo uninstall mailhook                       # if installed with Cargo
 
 rm -rf "$HOME/.local/var/mailhook"             # optional: remove logs + pidfile
 ```
@@ -149,25 +154,27 @@ Full reference: see [`docs/cli.md`](docs/cli.md).
 | Mock rules       | [`docs/rules.md`](docs/rules.md)                |
 | WSO2 IS pack     | [`docs/integration.md`](docs/integration.md)    |
 | Internals        | [`docs/architecture.md`](docs/architecture.md)  |
-| Rust port, Go vs Rust benchmarks | [`docs/rust-rewrite.md`](docs/rust-rewrite.md) |
+| Rust rewrite, Go vs Rust benchmarks | [`docs/rust-rewrite.md`](docs/rust-rewrite.md) |
 | Agent skill      | [`SKILL.md`](SKILL.md)                          |
 
 ## Releasing
 
 Tag a commit and push the tag; the
-[release workflow](.github/workflows/release.yml) runs GoReleaser, builds
-Linux and macOS archives, publishes a GitHub release with checksums and
-`install.sh`, and updates the Homebrew cask in
+[release workflow](.github/workflows/release.yml) runs GoReleaser, which
+cross-compiles Linux (static musl) and macOS archives with cargo-zigbuild,
+publishes a GitHub release with checksums and `install.sh`, and updates the Homebrew cask in
 [PasinduYeshan/homebrew-tap](https://github.com/PasinduYeshan/homebrew-tap).
 That last step needs a `HOMEBREW_TAP_TOKEN` repository secret: a
 fine-grained token with Contents read and write on the tap repo.
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-`make snapshot` does the same build locally into `./dist` without publishing.
+`make snapshot` does the same build locally into `./dist` without publishing
+(needs `goreleaser`, `zig`, `cargo-zigbuild` and the four Rust targets from
+`rustup target add`).
 
 ## License
 

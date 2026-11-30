@@ -1,4 +1,4 @@
-//! mailhook — local SMTP catcher + HTTP webhook inspector (Rust port).
+//! mailhook — local SMTP catcher + HTTP webhook inspector.
 
 mod cli;
 mod client;
@@ -18,7 +18,7 @@ macro_rules! logln {
 
 const VERSION: &str = match option_env!("MAILHOOK_VERSION") {
     Some(v) => v,
-    None => concat!("v", env!("CARGO_PKG_VERSION"), "-rust"),
+    None => concat!("v", env!("CARGO_PKG_VERSION")),
 };
 const COMMIT: &str = match option_env!("MAILHOOK_COMMIT") {
     Some(v) => v,

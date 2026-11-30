@@ -1,14 +1,14 @@
 # Rust rewrite: results
 
-The [`rust/`](../rust) folder holds a full port of mailhook to Rust: SMTP
-catcher, webhook receiver, mock rules, Query API, live tail, web UI, CLI and
-background daemon. It is a drop-in replacement: same flags, same ports, same
-JSON, and the same `ui.html` (embedded from `internal/server/`). The Go version
-is untouched, so both can be built and compared side by side.
+Since v0.2.0 mailhook is written in Rust. The rewrite covers the whole tool:
+SMTP catcher, webhook receiver, mock rules, Query API, live tail, web UI, CLI
+and background daemon. It is a drop-in replacement for the Go version (v0.1.x):
+same flags, same ports, same JSON, and the same web UI. The Go code lives on
+the [`legacy-go`](https://github.com/PasinduYeshan/mailhook/tree/legacy-go)
+branch.
 
 ```bash
-make rust                  # builds rust/target/release/mailhook
-make bench                 # parity check + benchmark, Go vs Rust
+make bench    # builds Go from legacy-go, checks parity, benchmarks both
 ```
 
 ## Results
@@ -70,7 +70,7 @@ mocked by a rule) to both servers and diffs every API response: identical
 apart from ids and timestamps. The UI, CLI and daemon commands were also run
 against the Rust server, and the Rust CLI against a Go daemon.
 
-Known, intentional differences:
+Known, intentional differences from the Go version:
 
 - Capture ids never collide: the Rust store bumps the nanosecond id when two
   captures land in the same tick (Go can repeat an id under load).
@@ -88,10 +88,10 @@ Known, intentional differences:
 
 | File | Role |
 |---|---|
-| `rust/src/main.rs` | subcommand dispatch, usage |
-| `rust/src/server/{mod,store,smtp,web}.rs` | listeners, ring buffers, SMTP, HTTP (hyper) |
-| `rust/src/server/mime.rs` | headers, multipart, QP/base64, RFC 2047/2231, charsets |
-| `rust/src/server/extract.rs` | codes, links, SMS detection (ports of the Go tests included) |
-| `rust/src/{cli,client,flags,daemon}.rs` | CLI, tiny HTTP client, Go-style flags, start/stop/status |
-| `rust/src/timefmt.rs` | RFC 3339 in Go's format, local time for the CLI |
+| `src/main.rs` | subcommand dispatch, usage |
+| `src/server/{mod,store,smtp,web}.rs` | listeners, ring buffers, SMTP, HTTP (hyper) |
+| `src/server/mime.rs` | headers, multipart, QP/base64, RFC 2047/2231, charsets |
+| `src/server/extract.rs` | codes, links, SMS detection (ports of the Go tests included) |
+| `src/{cli,client,flags,daemon}.rs` | CLI, tiny HTTP client, Go-style flags, start/stop/status |
+| `src/timefmt.rs` | RFC 3339 in Go's format, local time for the CLI |
 | `bench/` | load generator, parity check, benchmark driver, results |

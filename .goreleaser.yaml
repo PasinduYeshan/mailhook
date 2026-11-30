@@ -7,27 +7,29 @@ project_name: mailhook
 
 before:
   hooks:
-    - go mod tidy
-    - go test ./...
+    - cargo test --locked
 
 builds:
   - id: mailhook
-    main: ./cmd/mailhook
+    builder: rust
     binary: mailhook
-    env:
-      - CGO_ENABLED=0
+    # cargo-zigbuild cross-compiles every target from one runner; Linux
+    # builds use musl so one static binary runs on any distro.
+    command: zigbuild
     flags:
-      - -trimpath
-    ldflags:
-      - -s -w -X main.version={{.Version}} -X main.commit={{.ShortCommit}} -X main.date={{.Date}}
+      - --release
+      - --locked
+    env:
+      - MAILHOOK_VERSION={{ .Version }}
+      - MAILHOOK_COMMIT={{ .ShortCommit }}
+      - MAILHOOK_DATE={{ .Date }}
     # The background daemon uses Unix process APIs (setsid, kill), so
     # Windows is not built yet.
-    goos:
-      - linux
-      - darwin
-    goarch:
-      - amd64
-      - arm64
+    targets:
+      - x86_64-unknown-linux-musl
+      - aarch64-unknown-linux-musl
+      - x86_64-apple-darwin
+      - aarch64-apple-darwin
 
 archives:
   - id: default

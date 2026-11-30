@@ -110,7 +110,8 @@ pub fn parse_rfc3339(s: &str) -> Option<i64> {
 
 /// "15:04:05" in the local time zone.
 pub fn local_hms(ns: i64) -> String {
-    let t = ns.div_euclid(1_000_000_000) as libc::time_t;
+    // The cast target is inferred from localtime_r (time_t differs by platform).
+    let t = ns.div_euclid(1_000_000_000) as _;
     // SAFETY: localtime_r only writes into the tm we own.
     let tm = unsafe {
         let mut tm: libc::tm = std::mem::zeroed();

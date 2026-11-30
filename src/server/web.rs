@@ -27,7 +27,7 @@ use crate::timefmt::now_nanos;
 type Body = UnsyncBoxBody<Bytes, Infallible>;
 type Resp = Response<Body>;
 
-const UI_HTML: &str = include_str!("../../../internal/server/ui.html");
+const UI_HTML: &str = include_str!("ui.html");
 const MAX_HOOK_BODY: usize = 5 << 20;
 
 fn full(b: impl Into<Bytes>) -> Body {
