@@ -12,3 +12,7 @@
 
 # Release build output
 /dist/
+
+# Rust build output
+/rust/target/
+/bench/loadgen/loadgen

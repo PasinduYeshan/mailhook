@@ -149,6 +149,7 @@ Full reference: see [`docs/cli.md`](docs/cli.md).
 | Mock rules       | [`docs/rules.md`](docs/rules.md)                |
 | WSO2 IS pack     | [`docs/integration.md`](docs/integration.md)    |
 | Internals        | [`docs/architecture.md`](docs/architecture.md)  |
+| Rust port, Go vs Rust benchmarks | [`docs/rust-rewrite.md`](docs/rust-rewrite.md) |
 | Agent skill      | [`SKILL.md`](SKILL.md)                          |
 
 ## Releasing

@@ -11,7 +11,7 @@ DATE         ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 LDFLAGS      := -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(DATE)
 GOFLAGS      := -trimpath -ldflags="$(LDFLAGS)"
 
-.PHONY: all build install uninstall reinstall clean run test vet fmt snapshot help
+.PHONY: all build install uninstall reinstall clean run test vet fmt snapshot help rust rust-test bench
 
 all: build
 
@@ -55,6 +55,18 @@ fmt:
 test:
 	$(GO) test ./...
 
+rust:
+	cd rust && cargo build --release
+
+rust-test:
+	cd rust && cargo test
+
+# Builds both versions, checks they answer identically, then benchmarks them.
+bench: build rust
+	$(GO) build -o bench/loadgen/loadgen ./bench/loadgen
+	python3 bench/parity.py ./$(BIN) rust/target/release/mailhook
+	python3 bench/bench.py ./$(BIN) rust/target/release/mailhook bench/loadgen/loadgen
+
 help:
 	@echo "Targets:"
 	@echo "  make build      - compile ./$(BIN)"
@@ -63,6 +75,8 @@ help:
 	@echo "  make uninstall  - remove installed binary (state dir kept)"
 	@echo "  make run        - build + run in foreground"
 	@echo "  make vet        - go vet ./..."
+	@echo "  make rust       - build the Rust port (rust/target/release/mailhook)"
+	@echo "  make bench      - Go vs Rust parity check and benchmark"
 	@echo "  make snapshot   - local release build into ./dist (needs goreleaser)"
 	@echo "  make clean      - remove local build artifact"
 	@echo ""

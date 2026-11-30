@@ -1,0 +1,30 @@
+[package]
+name = "mailhook"
+version = "0.1.0"
+edition = "2021"
+description = "Local SMTP catcher + HTTP webhook inspector (Rust port)"
+license = "MIT"
+
+[[bin]]
+name = "mailhook"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "signal", "sync", "macros"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+futures-util = { version = "0.3", default-features = false }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+regex = "1"
+html-escape = "0.2"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
