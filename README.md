@@ -4,6 +4,8 @@
 [![Release](https://img.shields.io/github/v/release/PasinduYeshan/mailhook?sort=semver)](https://github.com/PasinduYeshan/mailhook/releases/latest)
 [![License](https://img.shields.io/github/license/PasinduYeshan/mailhook)](LICENSE)
 
+Website: [mailhook.yeshandev.com](https://mailhook.yeshandev.com)
+
 Local SMTP catcher + HTTP webhook inspector. One small static binary (Rust),
 no runtime dependencies. Built for testing WSO2 IS pack flows that send mail (OTP, password
 reset) or POST to a notification endpoint (SMS, custom HTTP), but useful
